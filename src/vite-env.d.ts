@@ -2,6 +2,7 @@
 interface ImportMetaEnv {
   readonly VITE_API_MODE?: 'mock' | 'real'
   readonly VITE_API_URL?: string
+  readonly VITE_TEACHER_PIN?: string
 }
 interface ImportMeta {
   readonly env: ImportMetaEnv

@@ -8,6 +8,7 @@
  *   header       custom header content (replaces title/back/progress)
  *   headerRight  small things at the right of the header (XP, streak)
  *   action       the ONE primary action, pinned to the bottom (usually a <Button fullWidth>)
+ *   nav          show the bottom tab bar (only on Home, Write, Scan, Progress, Profile)
  *   className    extra classes for the scrolling content area
  *
  * @example
@@ -19,6 +20,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '../lib/cn'
 import { BackIcon, CloseIcon } from './icons'
+import { BOTTOM_NAV_HEIGHT, BottomNav } from './BottomNav'
 import { ProgressBar } from './ProgressBar'
 
 export interface ScreenProps {
@@ -29,6 +31,7 @@ export interface ScreenProps {
   header?: ReactNode
   headerRight?: ReactNode
   action?: ReactNode
+  nav?: boolean
   className?: string
   children: ReactNode
 }
@@ -46,12 +49,13 @@ function IconButton({ onClick, label, children }: { onClick: () => void; label: 
   )
 }
 
-export function Screen({ title, onBack, onClose, progress, header, headerRight, action, className, children }: ScreenProps) {
+export function Screen({ title, onBack, onClose, progress, header, headerRight, action, nav, className, children }: ScreenProps) {
+  const navSpace = `calc(${BOTTOM_NAV_HEIGHT}px + env(safe-area-inset-bottom))`
   const hasHeader = header || title || onBack || onClose || progress !== undefined || headerRight
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col bg-white">
+    <div className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col">
       {hasHeader && (
-        <header className="sticky top-0 z-30 flex min-h-14 items-center gap-2 bg-white/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur">
+        <header className="sticky top-0 z-30 flex min-h-14 items-center gap-2 bg-canvas/90 px-4 pt-[env(safe-area-inset-top)] backdrop-blur">
           {header ?? (
             <>
               {onClose && (
@@ -74,8 +78,18 @@ export function Screen({ title, onBack, onClose, progress, header, headerRight, 
           )}
         </header>
       )}
-      <main className={cn('flex-1 px-4 py-4', className)}>{children}</main>
-      {action && <footer className="sticky bottom-0 z-30 border-t-2 border-line bg-white px-4 pt-3 pb-safe">{action}</footer>}
+      <main className={cn('flex-1 px-4 py-4', className)} style={nav && !action ? { paddingBottom: `calc(${navSpace} + 1rem)` } : undefined}>
+        {children}
+      </main>
+      {action && (
+        <footer
+          className={cn('sticky z-30 border-t-2 border-line bg-canvas/95 px-4 pt-3 backdrop-blur', nav ? 'pb-3' : 'bottom-0 pb-safe')}
+          style={nav ? { bottom: navSpace, marginBottom: navSpace } : undefined}
+        >
+          {action}
+        </footer>
+      )}
+      {nav && <BottomNav />}
     </div>
   )
 }

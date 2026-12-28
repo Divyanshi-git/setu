@@ -102,7 +102,10 @@ test('demo flow: welcome → language → placement → lesson → complete → 
   await expect(page).toHaveURL((u) => u.pathname === '/')
 
   // 7. Progress (no link on Home yet, so open it directly — the store is saved in localStorage)
-  await page.goto('/progress')
+  // Bottom nav is hidden inside lessons, visible on Home; open Progress from it.
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'प्रगति' }).click()
+  await expect(page).toHaveURL(/\/progress$/)
   await expect(page.getByRole('heading', { name: 'English independence' })).toBeVisible()
   await expect(page.getByTestId('independence-pct')).not.toHaveText('0%')
   await expect(page.getByTestId('independence-pct')).toHaveText(/^\d+%$/)

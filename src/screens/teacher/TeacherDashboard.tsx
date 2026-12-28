@@ -36,23 +36,23 @@ function StudentRow({ s, glossary, open, onToggle }: { s: DashboardStudent; glos
   const weakest = [...s.terms].sort((a, b) => a.english_score - b.english_score).slice(0, 3)
   const help = s.independence_pct < NEEDS_HELP
   return (
-    <div className={cn('rounded-chunky border-2 bg-white', help ? 'border-danger' : 'border-line')}>
+    <div className={cn('rounded-chunky border-2 bg-surface', help ? 'border-danger' : 'border-line')}>
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full flex-col gap-2 p-4 text-left">
         <div className="flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-info-soft font-display text-lg font-extrabold text-info-dark">
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-info-soft font-display text-lg font-extrabold text-info-light">
             {s.name[0]}
           </span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-lg font-bold">{s.name}</p>
             <p className="text-sm text-muted">{LANGUAGES[s.language]?.english ?? s.language}</p>
           </div>
-          {help && <span className="rounded-full bg-danger-soft px-2 py-0.5 text-sm font-bold text-danger-dark">Needs help</span>}
+          {help && <span className="rounded-full bg-danger-soft px-2 py-0.5 text-sm font-bold text-danger-light">Needs help</span>}
           <span className="w-14 text-right font-display text-2xl font-extrabold">{s.independence_pct}%</span>
         </div>
         <ProgressBar value={s.independence_pct / 100} size="sm" color={help ? 'streak' : 'primary'} label={`${s.name} independence`} />
         <div className="flex flex-wrap gap-1.5">
           {weakest.map((t) => (
-            <span key={t.term_id} className="rounded-full bg-xp-soft px-2 py-0.5 text-sm font-bold text-xp-dark">
+            <span key={t.term_id} className="rounded-full bg-xp-soft px-2 py-0.5 text-sm font-bold text-xp">
               {glossary?.find((g) => g.id === t.term_id)?.en ?? t.term_id} {Math.round(t.english_score * 100)}%
             </span>
           ))}
@@ -63,8 +63,8 @@ function StudentRow({ s, glossary, open, onToggle }: { s: DashboardStudent; glos
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
             <div className="border-t-2 border-line p-4">
               <div className="mb-2 flex gap-4 text-sm font-bold">
-                <span className="text-info-dark">■ Subject</span>
-                <span className="text-primary-dark">■ English</span>
+                <span className="text-info-light">■ Subject</span>
+                <span className="text-primary">■ English</span>
               </div>
               <ul className="flex flex-col gap-3">
                 {s.terms.map((t) => (
@@ -85,7 +85,64 @@ function StudentRow({ s, glossary, open, onToggle }: { s: DashboardStudent; glos
   )
 }
 
+const TEACHER_PIN = import.meta.env.VITE_TEACHER_PIN || '2027'
+const PIN_KEY = 'setu-teacher-ok'
+
+/** Simple PIN screen so students can't open the class dashboard. Demo-level only — the API itself is still open. */
+function TeacherPin({ onOk }: { onOk: () => void }) {
+  const [pin, setPin] = useState('')
+  const [wrong, setWrong] = useState(false)
+  const submit = () => {
+    if (pin === TEACHER_PIN) {
+      try {
+        sessionStorage.setItem(PIN_KEY, '1')
+      } catch {
+        /* private mode */
+      }
+      onOk()
+    } else {
+      setWrong(true)
+      setPin('')
+    }
+  }
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-sm flex-col items-center justify-center gap-4 px-6 text-center">
+      <Mascot pose={wrong ? 'sad' : 'thinking'} size={110} />
+      <h1 className="text-3xl font-bold">Teacher dashboard</h1>
+      <p className="text-muted">Enter the teacher PIN</p>
+      <input
+        value={pin}
+        onChange={(e) => {
+          setPin(e.target.value.replace(/\D/g, '').slice(0, 6))
+          setWrong(false)
+        }}
+        onKeyDown={(e) => e.key === 'Enter' && submit()}
+        inputMode="numeric"
+        type="password"
+        autoFocus
+        aria-label="Teacher PIN"
+        className="min-h-14 w-full rounded-chunky border-2 border-line px-4 text-center text-3xl tracking-[0.5em] outline-none focus:border-info"
+      />
+      {wrong && <p className="font-bold text-danger-light">Wrong PIN, try again</p>}
+      <Button fullWidth size="lg" disabled={pin.length < 4} onClick={submit}>
+        Open dashboard
+      </Button>
+    </div>
+  )
+}
+
 export function TeacherDashboard() {
+  const [unlocked, setUnlocked] = useState(() => {
+    try {
+      return sessionStorage.getItem(PIN_KEY) === '1'
+    } catch {
+      return false
+    }
+  })
+  return unlocked ? <Dashboard /> : <TeacherPin onOk={() => setUnlocked(true)} />
+}
+
+function Dashboard() {
   const { data, isLoading, isError, refetch, dataUpdatedAt, isFetching } = useDashboard()
   const { data: chapter } = useChapter()
   const [open, setOpen] = useState<string | null>(null)
@@ -130,8 +187,8 @@ export function TeacherDashboard() {
       {data && (
         <>
           <section className="mb-6 grid grid-cols-3 gap-3">
-            <Stat label="Students" value={students.length} tone="text-info" />
-            <Stat label="Avg independence" value={avg} suffix="%" tone="text-primary" />
+            <Stat label="Students" value={students.length} tone="text-info-light" />
+            <Stat label="Avg English" value={avg} suffix="%" tone="text-primary" />
             <Stat label="Need help" value={needHelp} tone="text-danger" />
           </section>
 
@@ -139,7 +196,7 @@ export function TeacherDashboard() {
             <h2 className="mb-2 text-xl font-extrabold">Class finds these terms hardest in English</h2>
             <div className="flex flex-wrap gap-2">
               {weakTerms.map((t) => (
-                <span key={t.id} className="rounded-xl border-2 border-xp bg-xp-soft px-3 py-1.5 text-base font-bold text-xp-dark">
+                <span key={t.id} className="rounded-xl border-2 border-xp bg-xp-soft px-3 py-1.5 text-base font-bold text-xp">
                   {termName(t.id, chapter?.glossary)} · {Math.round(t.avg * 100)}%
                 </span>
               ))}

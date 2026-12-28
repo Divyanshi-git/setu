@@ -8,20 +8,43 @@
  */
 import { motion, useReducedMotion } from 'framer-motion'
 import { useMemo } from 'react'
-import { useNavigate } from 'react-router'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from 'recharts'
-import { useChapter, useProgress } from '../../api/queries'
+import { useChapter, useLevels, useProgress } from '../../api/queries'
 import { Button, Card, FlameIcon, Mascot, Screen, StarIcon, StatPill } from '../../components'
 import { useCountUp } from '../../hooks/useCountUp'
 import { cn } from '../../lib/cn'
 import { t } from '../../lib/i18n'
-import { ROUTES } from '../../routes'
 import { useAppStore } from '../../store/useAppStore'
 
 /* ---------- Ring ---------- */
 
 const RADIUS = 78
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
+
+/** Average sentence level across the chapter — moves with every level change, unlike independence %. */
+function ReadingLevel({ levels, pct }: { levels?: Record<string, number>; pct: number }) {
+  const vals = Object.values(levels ?? {})
+  const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0
+  return (
+    <div className="mt-4 w-full rounded-2xl border-2 border-line bg-surface p-4 text-left shadow-pop">
+      <div className="mb-2 flex items-baseline justify-between">
+        <span className="font-display text-lg font-bold">Your reading level</span>
+        <span data-testid="avg-level" className="font-display text-2xl font-bold text-primary">
+          {avg ? `L${avg.toFixed(1)}` : '—'}
+          <span className="text-base text-muted"> / L6</span>
+        </span>
+      </div>
+      <div className="h-3 overflow-hidden rounded-full bg-canvas-deep">
+        <div className="h-full rounded-full bg-gradient-to-r from-level-1 via-level-3 to-level-6 transition-all" style={{ width: `${avg ? ((avg - 1) / 5) * 100 : 0}%` }} />
+      </div>
+      {pct === 0 && (
+        <p className="mt-2 text-sm text-muted">
+          Independence starts growing when you read sentences in English (L5–L6). Keep answering — your level rises one step at a time.
+        </p>
+      )}
+    </div>
+  )
+}
 
 function IndependenceRing({ value }: { value: number }) {
   const shown = useCountUp(value, { duration: 1300 })
@@ -121,7 +144,7 @@ function StreakCalendar({ streak, lastActiveDay }: { streak: number; lastActiveD
 /* ---------- Screen ---------- */
 
 export function ProgressScreen() {
-  const navigate = useNavigate()
+  const { data: levelsRes } = useLevels()
   const lang = useAppStore((s) => s.language)
   const xp = useAppStore((s) => s.xp)
   const streak = useAppStore((s) => s.streak)
@@ -144,11 +167,9 @@ export function ProgressScreen() {
     [data, chapter, lang],
   )
 
-  const back = <Button fullWidth size="lg" onClick={() => navigate(ROUTES.home)}>{t('continue', lang)}</Button>
-
   if (isLoading) {
     return (
-      <Screen title="Progress" onBack={() => navigate(-1)}>
+      <Screen title="Progress" nav>
         <div className="grid min-h-[60dvh] place-items-center">
           <Mascot pose="loading" />
         </div>
@@ -160,7 +181,7 @@ export function ProgressScreen() {
     return (
       <Screen
         title="Progress"
-        onBack={() => navigate(-1)}
+        nav
         action={<Button fullWidth size="lg" onClick={() => void refetch()}>{t('retry', lang)}</Button>}
       >
         <div className="flex min-h-[50dvh] flex-col items-center justify-center gap-3 text-center">
@@ -179,28 +200,28 @@ export function ProgressScreen() {
   return (
     <Screen
       title="Progress"
-      onBack={() => navigate(-1)}
+      nav
       headerRight={
         <div className="flex items-center gap-3">
           <StatPill tone="streak" icon={<FlameIcon className="size-7" />} value={streak} label="Day streak" />
           <StatPill tone="xp" icon={<StarIcon className="size-7 text-xp" />} value={xp} label="XP" />
         </div>
       }
-      action={back}
     >
       <div className="flex flex-col items-center gap-1 text-center">
         <h1 className="text-2xl font-extrabold">English independence</h1>
         <p className="mb-3 text-base text-muted">How much you can read without help</p>
         <IndependenceRing value={data.independence_pct} />
+        <ReadingLevel levels={levelsRes?.levels} pct={data.independence_pct} />
       </div>
 
       <motion.section {...fade(0.2)} className="mt-8">
         <h2 className="mb-1 text-xl font-extrabold">Subject vs English</h2>
         <div className="mb-2 flex gap-4 text-base font-bold">
-          <span className="flex items-center gap-2 text-info-dark">
+          <span className="flex items-center gap-2 text-info-light">
             <span className="size-4 rounded bg-info" /> Subject
           </span>
-          <span className="flex items-center gap-2 text-primary-dark">
+          <span className="flex items-center gap-2 text-primary">
             <span className="size-4 rounded bg-primary" /> English
           </span>
         </div>

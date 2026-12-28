@@ -46,7 +46,7 @@ export function QuestionCard({ question, uiLang, selected, result, onSelect }: P
       <span
         className={cn(
           'self-start rounded-full px-3 py-1 font-display text-sm font-extrabold',
-          isSubject ? 'bg-info-soft text-info-dark' : 'bg-xp-soft text-xp-dark',
+          isSubject ? 'bg-info text-white' : 'bg-xp text-on-light',
         )}
       >
         {isSubject ? t('subjectQuestion', uiLang) : t('englishQuestion', uiLang)}
@@ -54,8 +54,8 @@ export function QuestionCard({ question, uiLang, selected, result, onSelect }: P
 
       <div className="flex items-end gap-2">
         <Mascot pose={result === 'correct' ? 'happy' : result === 'wrong' ? 'sad' : 'thinking'} size={84} />
-        <div className="relative mb-6 flex-1 rounded-2xl border-2 border-line bg-white px-4 py-3 shadow-[0_3px_0_var(--color-line)]">
-          <span className="absolute -left-[9px] bottom-4 size-4 rotate-45 border-b-2 border-l-2 border-line bg-white" />
+        <div className="relative mb-6 flex-1 rounded-2xl border-2 border-line bg-surface px-4 py-3 shadow-pop">
+          <span className="absolute -left-[9px] bottom-4 size-4 rotate-45 border-b-2 border-l-2 border-line bg-surface" />
           <p lang={textLang} className="text-xl font-bold leading-snug">
             {question.text}
           </p>

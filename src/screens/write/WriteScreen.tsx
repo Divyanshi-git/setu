@@ -94,7 +94,7 @@ export function WriteScreen() {
     )
 
   return (
-    <Screen title={t('writeTitle', lang)} onBack={back} action={action}>
+    <Screen title={t('writeTitle', lang)} onBack={phase === 'pick' ? undefined : back} action={action} nav={phase === 'pick'}>
       <AnimatePresence mode="wait">
         {phase === 'pick' && (
           <motion.div key="pick" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="flex flex-col gap-3">
@@ -110,7 +110,7 @@ export function WriteScreen() {
                   setPhase('write')
                 }}
               >
-                <span className="mb-1 block text-sm font-bold text-info">{q.marks} marks</span>
+                <span className="mb-1 block text-sm font-bold text-info-light">{q.marks} marks</span>
                 <span lang="en" className="block text-lg font-bold">{q.text}</span>
                 <span className="mt-1 block text-base text-muted">{q.hint[lang]}</span>
               </Card>
@@ -121,7 +121,7 @@ export function WriteScreen() {
         {phase === 'write' && question && (
           <motion.div key="write" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="flex flex-col gap-5">
             <Card>
-              <span className="mb-1 block text-sm font-bold text-info">{question.marks} marks</span>
+              <span className="mb-1 block text-sm font-bold text-info-light">{question.marks} marks</span>
               <p lang="en" className="text-lg font-bold">{question.text}</p>
               <p className="mt-1 text-base text-muted">{question.hint[lang]}</p>
             </Card>
@@ -162,16 +162,16 @@ export function WriteScreen() {
                 <ul className="flex flex-col gap-2">
                   {result.changes.map((c, i) => (
                     <li key={i} className="flex gap-3 rounded-xl border-2 border-line p-3">
-                      <BulbIcon className="mt-0.5 size-5 shrink-0 text-xp-dark" />
+                      <BulbIcon className="mt-0.5 size-5 shrink-0 text-xp" />
                       <div className="text-base">
                         {mode === 'rewrite' && (c.from || c.to) && (
                           <p className="mb-0.5 font-bold">
-                            {c.from && <span className="text-danger-dark line-through">{c.from}</span>}
+                            {c.from && <span className="text-danger-light line-through">{c.from}</span>}
                             {c.from && c.to && ' → '}
-                            {c.to && <span className="text-primary-dark">{c.to}</span>}
+                            {c.to && <span className="text-primary">{c.to}</span>}
                           </p>
                         )}
-                        {mode === 'hints' && c.from && <p className="mb-0.5 font-bold text-danger-dark">“{c.from}”</p>}
+                        {mode === 'hints' && c.from && <p className="mb-0.5 font-bold text-danger-light">“{c.from}”</p>}
                         <p className="text-muted">{c.reason}</p>
                       </div>
                     </li>
@@ -181,7 +181,7 @@ export function WriteScreen() {
             )}
 
             {mode !== 'score' && result.changes.length === 0 && (
-              <p className="text-center text-lg font-bold text-primary-dark">Perfect — nothing to change!</p>
+              <p className="text-center text-lg font-bold text-primary">Perfect — nothing to change!</p>
             )}
 
             <section>

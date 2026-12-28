@@ -6,7 +6,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import type { KeyboardEvent } from 'react'
 import { useNavigate } from 'react-router'
-import { Button, Mascot, Screen } from '../../components'
+import { Button, Mascot, Screen, SunBurst } from '../../components'
 import { feedback } from '../../lib/feedback'
 import { ROUTES } from '../../routes'
 import { useAppStore } from '../../store/useAppStore'
@@ -54,14 +54,16 @@ export function WelcomeScreen() {
     >
       <div className="flex flex-col items-center gap-3 pt-6 text-center">
         <motion.div
+          className="relative grid place-items-center"
           initial={reduceMotion ? false : { scale: 0.3, opacity: 0, rotate: -8 }}
           animate={{ scale: 1, opacity: 1, rotate: 0 }}
           transition={{ type: 'spring', stiffness: 180, damping: 12 }}
         >
+          <SunBurst size={300} />
           <Mascot pose="happy" size={170} />
         </motion.div>
 
-        <motion.h1 {...rise(0.25)} className="text-5xl font-extrabold tracking-wide text-primary">
+        <motion.h1 {...rise(0.25)} className="text-6xl font-extrabold tracking-wide text-primary drop-shadow-[0_4px_0_var(--color-canvas-deep)]">
           SETU
         </motion.h1>
 
