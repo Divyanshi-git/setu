@@ -68,7 +68,7 @@ export function SentenceRow({ sentence, level, lang, explainGlow, onEasier, onEx
             {text}
           </motion.p>
         </AnimatePresence>
-        {speaking && <SpeakerIcon className="mt-1.5 size-5 shrink-0 animate-pulse text-info" />}
+        {speaking && <SpeakerIcon className="mt-1.5 size-5 shrink-0 animate-pulse text-info-light" />}
       </motion.div>
 
       <motion.button
@@ -78,7 +78,7 @@ export function SentenceRow({ sentence, level, lang, explainGlow, onEasier, onEx
         aria-label="Explain this sentence"
         className={cn(
           'mt-1 grid size-12 shrink-0 place-items-center rounded-full border-2 transition-transform active:scale-90',
-          explainGlow ? 'border-xp bg-xp-soft text-xp-dark' : 'border-line text-locked-dark',
+          explainGlow ? 'border-xp bg-xp-soft text-xp' : 'border-line bg-canvas/60 text-locked-dark',
         )}
         animate={
           explainGlow

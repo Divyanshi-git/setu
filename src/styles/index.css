@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "@fontsource/baloo-2/600.css";
-@import "@fontsource/baloo-2/800.css";
+@import "@fontsource/kalam/400.css";
+@import "@fontsource/kalam/700.css";
 @import "@fontsource/noto-sans/400.css";
 @import "@fontsource/noto-sans/700.css";
 @import "@fontsource/noto-sans-devanagari/400.css";
@@ -10,49 +10,57 @@
 
 /*
   SETU design tokens. These are the ONLY colours allowed in the app.
-  When the Figma values arrive, change the hex codes here — nothing else.
-  All text colours pass WCAG AA (≥ 4.5:1) on white; keep that when swapping in Figma values.
+  To re-theme the whole app, change the hex codes here — nothing else.
+  Body text colours pass WCAG AA on the canvas and surface; keep that when changing values.
   Usage: bg-primary, text-danger-dark, border-line, bg-level-3, bg-info-soft …
 */
 @theme {
-  --color-primary: #14855b;
-  --color-primary-dark: #0e6243;
-  --color-primary-soft: #dcf4e9;
+  /* "Purple night" theme. Text tokens: ink on canvas/surface, on-primary on green, on-light on yellow/white. */
+  --color-canvas: #1b1240;
+  --color-canvas-deep: #3a2c7d;
+  --color-surface: #2c2163;
+  --color-ink: #f5f2ff;
+  --color-muted: #bcb1f2;
+  --color-line: #463a8e;
+  --color-locked: #4b4185;
+  --color-locked-dark: #2f2860;
+  --color-on-light: #1f2933;
 
-  --color-info: #1f6bd1;
-  --color-info-dark: #164f9c;
-  --color-info-soft: #e2eeff;
+  --color-primary: #3ddc84;
+  --color-primary-dark: #16884c;
+  --color-primary-soft: #17473a;
+  --color-on-primary: #08261a;
 
-  --color-streak: #f28c28;
-  --color-streak-dark: #b05a0a;
-  --color-streak-soft: #fff0e0;
+  --color-info: #3b7bff;
+  --color-info-dark: #2554c7;
+  --color-info-light: #9cbcff;
+  --color-info-soft: #22306e;
 
-  --color-danger: #d7353b;
-  --color-danger-dark: #a3242a;
-  --color-danger-soft: #fde6e7;
+  --color-streak: #ff8a3d;
+  --color-streak-dark: #c4561a;
+  --color-streak-soft: #4a2b3f;
 
-  --color-xp: #f5b800;
-  --color-xp-dark: #8f6800;
-  --color-xp-soft: #fff6d6;
+  --color-danger: #e8344f;
+  --color-danger-dark: #a81d33;
+  --color-danger-light: #ff9aab;
+  --color-danger-soft: #4a1d3d;
 
-  --color-ink: #1f2933;
-  --color-muted: #5f6b78;
-  --color-line: #e3e8ee;
-  --color-locked: #c9d1d9;
-  --color-locked-dark: #a3aeb9;
+  --color-xp: #ffd23f;
+  --color-xp-dark: #b88a00;
+  --color-xp-soft: #4a3d2a;
 
   /* Level colours: purple (mother tongue) → green (original English) */
-  --color-level-1: #8e5cf7;
-  --color-level-2: #b46ee0;
-  --color-level-3: #2b7de9;
-  --color-level-4: #1fa3c4;
-  --color-level-5: #1a9e6e;
-  --color-level-6: #127552;
+  --color-level-1: #c084fc;
+  --color-level-2: #e879f9;
+  --color-level-3: #60a5fa;
+  --color-level-4: #22d3ee;
+  --color-level-5: #3ddc84;
+  --color-level-6: #a3e635;
 
-  --font-display: "Baloo 2", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-display: "Kalam", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif;
   --font-body: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif;
 
-  --radius-chunky: 14px;
+  --radius-chunky: 16px;
 }
 
 @layer base {
@@ -60,7 +68,11 @@
     font-family: var(--font-body);
     font-size: 16px;
     color: var(--color-ink);
-    background: #ffffff;
+    background-color: var(--color-canvas);
+    /* starry dot pattern over a purple gradient */
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.5px, transparent 1.5px), linear-gradient(180deg, #1b1240, #2a1960);
+    background-size: 22px 22px, 100% 100%;
+    background-attachment: fixed;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -70,6 +82,10 @@
   }
   h1, h2, h3 {
     font-family: var(--font-display);
+  }
+  input,
+  textarea {
+    background-color: var(--color-surface);
   }
   button {
     cursor: pointer;
@@ -83,6 +99,10 @@
 
 @utility pb-safe {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+/* Soft drop under white cards on the coloured canvas */
+@utility shadow-pop {
+  box-shadow: 0 4px 0 var(--color-line), 0 12px 28px -14px rgba(0, 0, 0, 0.6);
 }
 @utility no-callout {
   -webkit-touch-callout: none;

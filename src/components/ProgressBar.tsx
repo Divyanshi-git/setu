@@ -28,7 +28,7 @@ export function ProgressBar({ value, color = 'primary', size = 'md', label = 'Pr
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={pct}
-      className={cn('w-full overflow-hidden rounded-full bg-line', size === 'md' ? 'h-4' : 'h-2.5', className)}
+      className={cn('w-full overflow-hidden rounded-full bg-canvas-deep', size === 'md' ? 'h-4' : 'h-2.5', className)}
     >
       <motion.div
         className={cn('relative h-full rounded-full', FILL[color])}

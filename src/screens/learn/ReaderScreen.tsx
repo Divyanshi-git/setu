@@ -210,14 +210,21 @@ export function ReaderScreen() {
     <Screen onClose={close} progress={progress} action={action}>
       {step.kind === 'read' ? (
         <>
-          <h1 className="mb-1 text-2xl font-extrabold">{localized(lesson.title, lang)}</h1>
-          <p className="mb-4 text-sm text-muted">{t('readerHint', lang)}</p>
+          <div className="mb-3 flex items-center gap-3">
+            <Mascot pose="idle" size={56} />
+            <div className="min-w-0">
+              <p className="text-sm font-bold uppercase tracking-wide text-primary">
+                {lesson.paragraphs.findIndex((p) => p.id === step.paragraph.id) + 1} / {lesson.paragraphs.length}
+              </p>
+              <h1 className="truncate text-2xl font-extrabold leading-tight">{localized(lesson.title, lang)}</h1>
+            </div>
+          </div>
           <motion.div
             key={step.paragraph.id}
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-            className="flex flex-col gap-2"
+            className="flex flex-col gap-1 rounded-3xl border-2 border-line bg-surface p-2 shadow-pop"
           >
             {step.paragraph.sentences.map((s) => (
               <SentenceRow
@@ -231,6 +238,7 @@ export function ReaderScreen() {
               />
             ))}
           </motion.div>
+          <p className="mt-3 rounded-xl bg-surface/60 px-3 py-2 text-center text-sm font-bold text-muted">{t('readerHint', lang)}</p>
         </>
       ) : (
         <QuestionCard question={step.question} uiLang={lang} selected={selected} result={result} onSelect={select} />

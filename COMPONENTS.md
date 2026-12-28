@@ -22,6 +22,7 @@ Page wrapper: sticky header, scrolling content, pinned bottom action.
 | header | ReactNode | fully custom header |
 | headerRight | ReactNode | e.g. StatPill |
 | action | ReactNode | the ONE primary action |
+| nav | boolean | show the bottom tab bar (tab screens only) |
 | className | string | content area classes |
 
 ```tsx
@@ -30,6 +31,19 @@ Page wrapper: sticky header, scrolling content, pinned bottom action.
   …
 </Screen>
 ```
+
+## BottomNav
+5-tab bar fixed to the bottom: Home, Write, Scan, Progress, Profile (icons + labels in the student's language).
+Active tab is primary green; touch targets ≥ 48 px; respects the safe-area inset; tap feedback built in.
+
+**Don't render it directly** — pass `nav` to `<Screen>`. Screen adds the bar and keeps your bottom `action` above it.
+Use `nav` only on the 5 tab screens; never inside lessons, placement or onboarding. Tab screens don't need `onBack`.
+
+```tsx
+<Screen title="Progress" nav>…</Screen>
+<Screen title="Profile" nav action={<Button fullWidth>Save</Button>}>…</Screen>
+```
+`BOTTOM_NAV_HEIGHT` (68 px) is exported if you ever need to pad something manually.
 
 ## Button
 Chunky 3D button. Press = moves down 4px.

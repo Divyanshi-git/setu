@@ -24,22 +24,25 @@ export interface CardProps {
 }
 
 const STATES: Record<CardState, string> = {
-  default: 'border-line bg-white',
-  selected: 'border-info bg-info-soft text-info-dark',
-  correct: 'border-primary bg-primary-soft text-primary-dark',
-  wrong: 'border-danger bg-danger-soft text-danger-dark',
+  default: 'border-line bg-surface',
+  selected: 'border-info bg-info-soft text-ink',
+  correct: 'border-primary bg-primary-soft text-ink',
+  wrong: 'border-danger bg-danger-soft text-ink',
 }
 
 const SHADOWS: Record<CardState, string> = {
-  default: 'shadow-[0_4px_0_var(--color-line)]',
-  selected: 'shadow-[0_4px_0_var(--color-info)]',
+  default: 'shadow-pop',
+  selected: 'border-info bg-info-soft text-ink',
   correct: 'shadow-[0_4px_0_var(--color-primary)]',
   wrong: 'shadow-[0_4px_0_var(--color-danger)]',
 }
 
 export function Card({ state = 'default', onClick, disabled, className, children, ariaLabel }: CardProps) {
-  const base = cn('w-full rounded-chunky border-2 p-4 text-left text-base', STATES[state], className)
-  if (!onClick) return <div className={base}>{children}</div>
+  // A custom bg-* in className replaces the default white look (otherwise both classes would fight).
+  const custom = state === 'default' && /(^|\s)bg-/.test(className ?? '')
+  const align = /(^|\s)text-(center|right)/.test(className ?? '') ? '' : 'text-left'
+  const base = cn('w-full rounded-chunky border-2 p-4 text-base', align, custom ? '' : STATES[state], className)
+  if (!onClick) return <div className={cn(base, state === 'default' && !custom && 'shadow-pop')}>{children}</div>
   return (
     <button
       type="button"
@@ -51,7 +54,7 @@ export function Card({ state = 'default', onClick, disabled, className, children
       className={cn(
         base,
         'min-h-12 select-none transition-transform duration-75 active:translate-y-1 active:shadow-none',
-        SHADOWS[state],
+        !custom && SHADOWS[state],
         disabled && 'pointer-events-none',
         disabled && state === 'default' && 'opacity-60',
       )}

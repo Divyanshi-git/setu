@@ -33,9 +33,9 @@ export interface BottomSheetProps {
 }
 
 const TONE = {
-  correct: { bg: 'bg-primary-soft', title: 'text-primary-dark', button: 'primary' as const },
-  wrong: { bg: 'bg-danger-soft', title: 'text-danger-dark', button: 'danger' as const },
-  neutral: { bg: 'bg-white', title: 'text-ink', button: 'primary' as const },
+  correct: { bg: 'bg-primary-soft border-t-4 border-primary', title: 'text-primary', button: 'primary' as const },
+  wrong: { bg: 'bg-danger-soft border-t-4 border-danger', title: 'text-danger-light', button: 'danger' as const },
+  neutral: { bg: 'bg-surface', title: 'text-ink', button: 'primary' as const },
 }
 
 export function BottomSheet({
@@ -89,7 +89,7 @@ export function BottomSheet({
             aria-modal={tone === 'neutral'}
             className={cn(
               'fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-[480px] px-4 pt-5 pb-safe',
-              tone === 'neutral' ? 'rounded-t-3xl' : 'border-t-2 border-black/5',
+              'rounded-t-3xl shadow-[0_-8px_30px_-12px_rgba(0,0,0,0.25)]',
               t.bg,
             )}
             initial={{ y: '100%' }}

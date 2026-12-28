@@ -63,3 +63,18 @@ export const CameraIcon = (p: P) => (
     <path d="M9 4l-1.5 2H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-2.5L15 4H9zm3 4.5a4.5 4.5 0 110 9 4.5 4.5 0 010-9zm0 2a2.5 2.5 0 100 5 2.5 2.5 0 000-5z" />
   </svg>
 )
+export const HomeIcon = (p: P) => (
+  <svg {...base(p)} fill="currentColor">
+    <path d="M11.3 2.6a1 1 0 011.4 0l8.5 8a1 1 0 01-.7 1.7H19V20a1.5 1.5 0 01-1.5 1.5H15a1 1 0 01-1-1V16h-4v4.5a1 1 0 01-1 1H6.5A1.5 1.5 0 015 20v-7.7H3.5a1 1 0 01-.7-1.7l8.5-8z" />
+  </svg>
+)
+export const ChartIcon = (p: P) => (
+  <svg {...base(p)} fill="currentColor">
+    <path d="M5 13a1.5 1.5 0 011.5 1.5v5a1.5 1.5 0 01-3 0v-5A1.5 1.5 0 015 13zm7-5a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-3 0v-10A1.5 1.5 0 0112 8zm7-5.5A1.5 1.5 0 0120.5 4v15.5a1.5 1.5 0 01-3 0V4A1.5 1.5 0 0119 2.5z" />
+  </svg>
+)
+export const UserIcon = (p: P) => (
+  <svg {...base(p)} fill="currentColor">
+    <path d="M12 2.5a5 5 0 110 10 5 5 0 010-10zM4 20.2C4 16.8 7.6 14.5 12 14.5s8 2.3 8 5.7a1.3 1.3 0 01-1.3 1.3H5.3A1.3 1.3 0 014 20.2z" />
+  </svg>
+)

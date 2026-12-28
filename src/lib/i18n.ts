@@ -44,6 +44,11 @@ const STRINGS = {
   useThisPart: { hi: 'यह हिस्सा पढ़ें', mr: 'हा भाग वाचा', as: 'এই অংশ পঢ়ক', en: 'Read this part' },
   reading: { hi: 'आपका पेज पढ़ रहे हैं…', mr: 'तुमचे पान वाचत आहोत…', as: 'আপোনাৰ পৃষ্ঠা পঢ়ি আছোঁ…', en: 'Reading your page…' },
   done: { hi: 'हो गया', mr: 'झाले', as: 'হ\'ল', en: 'Done' },
+  navHome: { hi: 'होम', mr: 'होम', as: 'হোম', en: 'Home' },
+  navWrite: { hi: 'लिखें', mr: 'लिहा', as: 'লিখক', en: 'Write' },
+  navScan: { hi: 'स्कैन', mr: 'स्कॅन', as: 'স্কেন', en: 'Scan' },
+  navProgress: { hi: 'प्रगति', mr: 'प्रगती', as: 'অগ্ৰগতি', en: 'Progress' },
+  navProfile: { hi: 'प्रोफ़ाइल', mr: 'प्रोफाइल', as: 'প্ৰফাইল', en: 'Profile' },
 } as const
 
 export type StringKey = keyof typeof STRINGS

@@ -25,11 +25,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 // The "3D" bottom edge is a hard shadow, so pressing doesn't shift the layout.
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-primary text-white shadow-[0_4px_0_var(--color-primary-dark)] hover:brightness-105',
-  secondary: 'bg-white text-ink border-2 border-line shadow-[0_4px_0_var(--color-line)] hover:bg-gray-50',
+  primary: 'bg-primary text-on-primary shadow-[0_4px_0_var(--color-primary-dark)] hover:brightness-105',
+  secondary: 'bg-surface text-ink border-2 border-line shadow-[0_4px_0_var(--color-line)] hover:brightness-110',
   danger: 'bg-danger text-white shadow-[0_4px_0_var(--color-danger-dark)] hover:brightness-105',
   info: 'bg-info text-white shadow-[0_4px_0_var(--color-info-dark)] hover:brightness-105',
-  ghost: 'bg-transparent text-info shadow-none',
+  ghost: 'bg-transparent text-info-light shadow-none',
 }
 
 const SIZES = {
@@ -57,13 +57,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         SIZES[size],
         fullWidth && 'w-full',
         isDisabled &&
-          'pointer-events-none border-0 bg-locked text-white shadow-[0_4px_0_var(--color-locked-dark)]',
+          'pointer-events-none border-0 bg-locked text-muted shadow-[0_4px_0_var(--color-locked-dark)]',
         className,
       )}
       {...rest}
     >
       {loading ? (
-        <span className="size-5 animate-spin rounded-full border-[3px] border-white/40 border-t-white" aria-label="Loading" />
+        <span className="size-5 animate-spin rounded-full border-[3px] border-current/30 border-t-current" aria-label="Loading" />
       ) : (
         icon
       )}

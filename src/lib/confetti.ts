@@ -11,6 +11,8 @@ import confetti from 'canvas-confetti'
 
 const COLORS = ['#14855b', '#f5b800', '#1f6bd1', '#f28c28', '#8e5cf7']
 const base = { colors: COLORS, disableForReducedMotion: true, zIndex: 60 }
+/** Bumped by stopConfetti() so running cannon loops end. */
+let generation = 0
 
 /** Quick two-wave burst from the lower middle of the screen. */
 export function celebrate() {
@@ -21,7 +23,9 @@ export function celebrate() {
 /** Big celebration: confetti cannons from both sides for `durationMs`. */
 export function celebrateBig(durationMs = 1500) {
   const end = Date.now() + durationMs
+  const gen = generation
   const frame = () => {
+    if (gen !== generation) return
     void confetti({ ...base, particleCount: 4, angle: 60, spread: 55, origin: { x: 0, y: 0.7 } })
     void confetti({ ...base, particleCount: 4, angle: 120, spread: 55, origin: { x: 1, y: 0.7 } })
     if (Date.now() < end) requestAnimationFrame(frame)
@@ -44,5 +48,6 @@ export function confettiFrom(el: Element | null, particleCount = 40) {
 
 /** Remove all confetti immediately (e.g. when leaving a screen). */
 export function stopConfetti() {
+  generation += 1
   confetti.reset()
 }

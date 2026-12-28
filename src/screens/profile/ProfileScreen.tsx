@@ -4,7 +4,6 @@
  * "Reset demo data" behind a confirm BottomSheet.
  */
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
 import type { Lang } from '../../api/types'
 import { resetMock } from '../../api/mock'
 import { BottomSheet, Button, Card, CheckIcon, Screen } from '../../components'
@@ -14,7 +13,6 @@ import { ROUTES } from '../../routes'
 import { useAppStore } from '../../store/useAppStore'
 
 export function ProfileScreen() {
-  const navigate = useNavigate()
   const student = useAppStore((s) => s.student)
   const language = useAppStore((s) => s.language)
   const setLanguage = useAppStore((s) => s.setLanguage)
@@ -31,7 +29,7 @@ export function ProfileScreen() {
   }
 
   return (
-    <Screen title="Profile" onBack={() => navigate(-1)}>
+    <Screen title="Profile" nav>
       <div className="flex flex-col gap-6">
         <Card>
           <p className="text-2xl font-extrabold">{student?.name ?? '—'}</p>

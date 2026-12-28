@@ -11,7 +11,7 @@ export function HighlightedText({ text, changes }: { text: string; changes: Writ
     <>
       {parts.map((p, i) =>
         targets.includes(p) ? (
-          <mark key={i} className="rounded bg-primary-soft px-0.5 font-bold text-primary-dark underline decoration-primary decoration-2 underline-offset-4">
+          <mark key={i} className="rounded bg-primary-soft px-0.5 font-bold text-primary underline decoration-primary decoration-2 underline-offset-4">
             {p}
           </mark>
         ) : (

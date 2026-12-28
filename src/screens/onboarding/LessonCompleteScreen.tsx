@@ -10,7 +10,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { useChapter, useProgress } from '../../api/queries'
-import { Button, Card, Mascot, Screen } from '../../components'
+import { Button, Card, Mascot, Screen, SunBurst } from '../../components'
 import { useCountUp } from '../../hooks/useCountUp'
 import { celebrateBig, stopConfetti } from '../../lib/confetti'
 import { t } from '../../lib/i18n'
@@ -71,33 +71,35 @@ export function LessonCompleteScreen() {
     >
       <div className="flex flex-col items-center gap-3 pt-4 text-center">
         <motion.div
+          className="relative grid place-items-center"
           initial={reduceMotion ? false : { scale: 0.4, rotate: -10, opacity: 0 }}
           animate={{ scale: 1, rotate: 0, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 160, damping: 10 }}
         >
+          <SunBurst size={300} />
           <Mascot pose={accuracy >= 50 ? 'cheer' : 'happy'} size={170} />
         </motion.div>
 
-        <h1 className="text-3xl font-extrabold text-xp-dark">Lesson complete!</h1>
+        <h1 className="text-4xl font-extrabold text-xp">Lesson complete!</h1>
         <p className="text-base text-muted">{t('correctTitle', lang)}</p>
       </div>
 
       <div className="mt-6 grid grid-cols-2 gap-3">
         <motion.div {...pop(0.3)} className="h-full">
-          <Card className="h-full text-center">
-            <p className="text-base font-bold text-xp-dark">XP</p>
-            <p data-testid="xp-earned" className="text-4xl font-extrabold text-xp-dark">
+          <Card className="h-full border-xp-dark bg-xp text-center shadow-[0_5px_0_var(--color-xp-dark)]">
+            <p className="text-base font-bold text-on-light">XP</p>
+            <p data-testid="xp-earned" className="text-4xl font-extrabold text-on-light">
               +{xpShown}
             </p>
           </Card>
         </motion.div>
         <motion.div {...pop(0.45)} className="h-full">
-          <Card className="h-full text-center">
-            <p className="text-base font-bold text-info-dark">Accuracy</p>
-            <p data-testid="accuracy" className="text-4xl font-extrabold text-info-dark">
+          <Card className="h-full border-info-dark bg-info text-center text-white shadow-[0_5px_0_var(--color-info-dark)]">
+            <p className="text-base font-bold">Accuracy</p>
+            <p data-testid="accuracy" className="text-4xl font-extrabold">
               {accShown}%
             </p>
-            <p className="text-base text-muted">
+            <p className="text-base text-white/85">
               {correct}/{total}
             </p>
           </Card>
@@ -105,14 +107,14 @@ export function LessonCompleteScreen() {
       </div>
 
       <motion.div {...pop(0.6)} className="mt-3">
-        <Card className="border-primary bg-primary-soft text-center">
-          <p data-testid="terms-moved" className="text-3xl font-extrabold text-primary-dark">
+        <Card className="border-primary-dark bg-primary text-center text-on-primary shadow-[0_5px_0_var(--color-primary-dark)]">
+          <p data-testid="terms-moved" className="text-2xl font-extrabold">
             {movedShown} {movedShown === 1 ? 'term' : 'terms'} moved to English
           </p>
           {movedTerms.length > 0 && (
             <div className="mt-2 flex flex-wrap justify-center gap-2">
               {movedTerms.slice(0, 6).map((name) => (
-                <span key={name} className="rounded-full bg-white px-3 py-1 text-base font-bold text-primary-dark">
+                <span key={name} className="rounded-full bg-black/15 px-3 py-1 text-base font-bold text-on-primary">
                   {name}
                 </span>
               ))}

@@ -79,7 +79,7 @@ export function ScanScreen() {
     return (
       <Screen
         title={t('scanTitle', lang)}
-        onBack={() => navigate(ROUTES.home)}
+        nav
         action={
           <Button fullWidth size="lg" disabled={!online} onClick={() => cameraInput.current?.click()}>
             {online ? t('openCamera', lang) : t('needsInternet', lang)}
