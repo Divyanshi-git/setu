@@ -14,6 +14,7 @@ from .config import (
     CORRECT_STEP,
     DEFAULT_SCORE,
     INDEPENDENCE_MIN_LEVEL,
+    L3_FROM,
     L4_FROM,
     L5_ABOVE,
     L6_ABOVE,
@@ -68,6 +69,8 @@ def target_level(english: float, english_attempts: int) -> int:
         return 5
     if english >= L4_FROM:
         return 4
+    if english >= L3_FROM:
+        return 3
     return 2
 
 

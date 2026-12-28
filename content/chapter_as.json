@@ -114,17 +114,17 @@
               "id": "l1p1q1",
               "type": "subject",
               "lang": "as",
-              "text": "বল কি?",
+              "text": "Force কি?",
               "options": [
-                "কেৱল ঠেলা",
-                "ঠেলা বা টান",
-                "কেৱল গতি"
+                "কেৱল push",
+                "Push বা pull",
+                "কেৱল motion"
               ],
               "answer_index": 1,
               "terms": [
                 "force"
               ],
-              "explanation": "বল হৈছে বস্তুৰ ওপৰত প্ৰয়োগ কৰা ঠেলা বা টান।"
+              "explanation": "Force হৈছে object ৰ ওপৰত প্ৰয়োগ কৰা push বা pull।"
             },
             {
               "id": "l1p1q2",
@@ -191,18 +191,18 @@
               "id": "l1p2q1",
               "type": "subject",
               "lang": "as",
-              "text": "কোনটোৰ জড়তা আটাইতকৈ বেছি হ'ব?",
+              "text": "কোনটোৰ inertia আটাইতকৈ বেছি হ'ব?",
               "options": [
-                "ক্ৰিকেট বল",
-                "ট্ৰাক",
-                "পাখি"
+                "ক্ৰিকেট ball",
+                "Truck",
+                "পাখি (feather)"
               ],
               "answer_index": 1,
               "terms": [
                 "inertia",
                 "mass"
               ],
-              "explanation": "ট্ৰাকৰ ভৰ আটাইতকৈ বেছি, সেয়ে ইয়াৰ জড়তাও বেছি।"
+              "explanation": "Truck ৰ mass আটাইতকৈ বেছি, সেয়ে ইয়াৰ inertia ও বেছি।"
             },
             {
               "id": "l1p2q2",

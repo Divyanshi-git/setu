@@ -36,7 +36,8 @@ def test_demo_flow():
     assert scores["force"]["english_score"] == 0.45 and scores["force"]["english_attempts"] == 1
     assert scores["momentum"]["english_score"] == 0.3  # untouched term: default
     lv = c.get(f"/students/{sid}/levels", params={"chapter": CH}).json()
-    assert set(lv["levels"].values()) == {4}
+    # one right English answer (0.45) is not enough for L4: every sentence starts code-mixed (L3)
+    assert set(lv["levels"].values()) == {3}
     # default subject_score 0.3 < WEAK_SUBJECT 0.4, so untested terms glow (same as the app)
     assert lv["explain"]
 
@@ -51,7 +52,7 @@ def test_demo_flow():
     r = c.post("/answers", json=batch).json()
     assert r["xp"] == 10
     dropped = [s["id"] for s in p["sentences"] if set(s["terms"]) & set(qe["terms"])]
-    assert dropped and all(r["levels"][sid_] == 3 for sid_ in dropped)  # target 2, one step
+    assert dropped and all(r["levels"][sid_] == 2 for sid_ in dropped)  # 0.45 - 0.2 = 0.25 -> L2, one step from L3
     # resending the same queue (offline sync retry) changes nothing
     again = c.post("/answers", json=batch).json()
     assert again["xp"] == 10 and again["scores"] == r["scores"]
