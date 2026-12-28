@@ -6,16 +6,17 @@ WRONG_STEP = 0.20  # subtracted after a wrong answer
 STRONG_AFTER = 3  # answers on a term before its score counts as "strong"
 WEAK_SUBJECT = 0.4  # subject_score below this -> the sentence's Explain button glows
 DEFAULT_SCORE = 0.3  # starting subject and english score for every term
-NO_TERM_LEVEL = 4  # target level for a sentence with no glossary terms
+NO_TERM_LEVEL = 3  # target level for a sentence with no glossary terms (code-mixed)
 
 # All numbers here mirror the frontend's src/lib/learner.ts. Change both together.
 
 # English score of the weakest term -> target level.
-# Only levels 2, 4, 5 and 6 are targets (the higher level inside each band);
-# levels 1 and 3 are reached only by one-step moves or by tapping "easier".
+# A new student (0.30) starts in code-mixed text (L3); two correct English answers
+# on a term (0.60) move it to L4. Level 1 is reached only by tapping "easier".
 L6_ABOVE = 0.85  # english_score > this AND english_attempts >= STRONG_AFTER -> L6
 L5_ABOVE = 0.60  # english_score > this -> L5
-L4_FROM = 0.30  # english_score >= this -> L4, else L2
+L4_FROM = 0.52  # english_score >= this -> L4 (between reachable 0.50 and 0.55, so rounding can't flip it)
+L3_FROM = 0.30  # english_score >= this -> L3, else L2
 
 # Placement quiz: every term starts at DEFAULT_SCORE, then each placement
 # answer is applied to its term_id like a normal answer.

@@ -114,17 +114,17 @@
               "id": "l1p1q1",
               "type": "subject",
               "lang": "mr",
-              "text": "बल म्हणजे काय?",
+              "text": "Force म्हणजे काय?",
               "options": [
-                "फक्त धक्का",
-                "धक्का किंवा ओढ",
-                "फक्त गती"
+                "फक्त push",
+                "Push किंवा pull",
+                "फक्त motion"
               ],
               "answer_index": 1,
               "terms": [
                 "force"
               ],
-              "explanation": "बल म्हणजे वस्तूवर लागणारा धक्का किंवा ओढ."
+              "explanation": "Force म्हणजे object वर लागणारा push किंवा pull."
             },
             {
               "id": "l1p1q2",
@@ -191,18 +191,18 @@
               "id": "l1p2q1",
               "type": "subject",
               "lang": "mr",
-              "text": "कोणत्या वस्तूचे जडत्व सर्वात जास्त असेल?",
+              "text": "कोणत्या वस्तूची inertia सर्वात जास्त असेल?",
               "options": [
-                "क्रिकेटचा चेंडू",
-                "ट्रक",
-                "पीस"
+                "क्रिकेटचा ball",
+                "Truck",
+                "पीस (feather)"
               ],
               "answer_index": 1,
               "terms": [
                 "inertia",
                 "mass"
               ],
-              "explanation": "ट्रकचे वस्तुमान सर्वात जास्त आहे, म्हणून त्याचे जडत्वही सर्वात जास्त आहे."
+              "explanation": "Truck चे mass सर्वात जास्त आहे, म्हणून त्याची inertia ही सर्वात जास्त आहे."
             },
             {
               "id": "l1p2q2",
@@ -278,17 +278,17 @@
               "id": "l2p1q1",
               "type": "subject",
               "lang": "mr",
-              "text": "चालती बस अचानक थांबल्यावर प्रवासी पुढे का झुकतात?",
+              "text": "चालती bus अचानक थांबल्यावर passengers पुढे का झुकतात?",
               "options": [
-                "गतीच्या जडत्वामुळे",
-                "गुरुत्वाकर्षणामुळे",
-                "घर्षणामुळे"
+                "Inertia of motion मुळे",
+                "Gravity मुळे",
+                "Friction मुळे"
               ],
               "answer_index": 0,
               "terms": [
                 "inertia"
               ],
-              "explanation": "प्रवाशांचे शरीर गतीत राहू पाहते; हे गतीचे जडत्व आहे."
+              "explanation": "Passengers चे शरीर motion मध्ये राहू पाहते; हीच inertia of motion आहे."
             },
             {
               "id": "l2p1q2",
@@ -368,7 +368,7 @@
               "id": "l3p1q1",
               "type": "subject",
               "lang": "mr",
-              "text": "संवेगाचे सूत्र कोणते?",
+              "text": "Momentum चे formula कोणते?",
               "options": [
                 "p = m × v",
                 "p = m + v",
@@ -378,7 +378,7 @@
               "terms": [
                 "momentum"
               ],
-              "explanation": "संवेग = वस्तुमान × वेग, म्हणजे p = m × v."
+              "explanation": "Momentum = mass × velocity, म्हणजे p = m × v."
             },
             {
               "id": "l3p1q2",
@@ -456,7 +456,7 @@
               "id": "l4p1q1",
               "type": "subject",
               "lang": "mr",
-              "text": "वस्तुमान 2 kg आणि त्वरण 3 m/s² असेल, तर बल किती?",
+              "text": "Mass 2 kg आणि acceleration 3 m/s² असेल, तर force किती?",
               "options": [
                 "5 N",
                 "6 N",
@@ -546,17 +546,17 @@
               "id": "l5p1q1",
               "type": "subject",
               "lang": "mr",
-              "text": "घर्षण कशाला विरोध करते?",
+              "text": "Friction कशाला विरोध करते?",
               "options": [
-                "सापेक्ष गतीला",
-                "वस्तुमानाला",
-                "रंगाला"
+                "Relative motion ला",
+                "Mass ला",
+                "Colour ला"
               ],
               "answer_index": 0,
               "terms": [
                 "friction"
               ],
-              "explanation": "घर्षण संपर्कातील पृष्ठभागांच्या सापेक्ष गतीला विरोध करते."
+              "explanation": "Friction संपर्कातील surfaces च्या relative motion ला विरोध करते."
             },
             {
               "id": "l5p1q2",

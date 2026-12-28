@@ -57,7 +57,7 @@ def test_weakest_english_term_decides_and_weak_subject_glows():
         "momentum": TermScore(subject=WEAK_SUBJECT - 0.01, english=0.35),
     }
     sl = sentence_level(["force", "momentum"], scores)
-    assert sl.level == 4 and sl.weakest_term == "momentum" and sl.explain_glow
+    assert sl.level == 3 and sl.weakest_term == "momentum" and sl.explain_glow
     assert sentence_level(["force"], scores).level == 6
     assert not sentence_level(["force"], scores).explain_glow
 
@@ -65,13 +65,13 @@ def test_weakest_english_term_decides_and_weak_subject_glows():
 def test_demo_story_subject_right_english_wrong():
     """Ravi gets the Hindi question right and the English one wrong:
     only the tested term's sentences step down."""
-    scores = {"momentum": TermScore(subject=0.6, english=0.45), "force": TermScore(subject=0.6, english=0.45)}
+    scores = {"momentum": TermScore(subject=0.6, english=0.6), "force": TermScore(subject=0.6, english=0.6)}
     before = sentence_level(["momentum"], scores).level
     assert before == 4
     scores["momentum"] = apply_answer(scores["momentum"], "subject", True)
     scores["momentum"] = apply_answer(scores["momentum"], "english", False)
     after = sentence_level(["momentum"], scores, previous=before)
-    assert after.level == 3  # target is 2, but it moves one step
+    assert after.level == 3  # 0.6 - 0.2 = 0.4 -> target 3, one step down
     assert sentence_level(["force"], scores).level == before
 
 

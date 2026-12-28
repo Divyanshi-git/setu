@@ -116,17 +116,17 @@
               "id": "l1p1q1",
               "type": "subject",
               "lang": "hi",
-              "text": "बल क्या है?",
+              "text": "Force क्या है?",
               "options": [
-                "केवल धक्का",
-                "धक्का या खिंचाव",
-                "केवल गति"
+                "केवल push",
+                "Push या pull",
+                "केवल motion"
               ],
               "answer_index": 1,
               "terms": [
                 "force"
               ],
-              "explanation": "बल किसी वस्तु पर लगने वाला धक्का या खिंचाव है।"
+              "explanation": "Force किसी object पर लगने वाला push या pull है।"
             },
             {
               "id": "l1p1q2",
@@ -194,18 +194,18 @@
               "id": "l1p2q1",
               "type": "subject",
               "lang": "hi",
-              "text": "किसका जड़त्व सबसे अधिक होगा?",
+              "text": "किसकी inertia सबसे अधिक होगी?",
               "options": [
-                "क्रिकेट की गेंद",
-                "ट्रक",
-                "पंख"
+                "क्रिकेट की ball",
+                "Truck",
+                "पंख (feather)"
               ],
               "answer_index": 1,
               "terms": [
                 "inertia",
                 "mass"
               ],
-              "explanation": "ट्रक का द्रव्यमान सबसे अधिक है, इसलिए उसका जड़त्व भी सबसे अधिक है।"
+              "explanation": "Truck का mass सबसे अधिक है, इसलिए उसकी inertia भी सबसे अधिक है।"
             },
             {
               "id": "l1p2q2",
@@ -282,17 +282,17 @@
               "id": "l2p1q1",
               "type": "subject",
               "lang": "hi",
-              "text": "चलती बस अचानक रुकने पर यात्री आगे की ओर क्यों झुकते हैं?",
+              "text": "चलती bus अचानक रुकने पर passengers आगे की ओर क्यों झुकते हैं?",
               "options": [
-                "गति के जड़त्व के कारण",
-                "गुरुत्व के कारण",
-                "घर्षण के कारण"
+                "Inertia of motion के कारण",
+                "Gravity के कारण",
+                "Friction के कारण"
               ],
               "answer_index": 0,
               "terms": [
                 "inertia"
               ],
-              "explanation": "यात्रियों का शरीर गति में रहना चाहता है — यह गति का जड़त्व है।"
+              "explanation": "Passengers का शरीर motion में रहना चाहता है — यही inertia of motion है।"
             },
             {
               "id": "l2p1q2",
@@ -372,7 +372,7 @@
               "id": "l3p1q1",
               "type": "subject",
               "lang": "hi",
-              "text": "संवेग का सूत्र क्या है?",
+              "text": "Momentum का formula क्या है?",
               "options": [
                 "p = m × v",
                 "p = m + v",
@@ -382,7 +382,7 @@
               "terms": [
                 "momentum"
               ],
-              "explanation": "संवेग = द्रव्यमान × वेग, अर्थात p = m × v।"
+              "explanation": "Momentum = mass × velocity, यानी p = m × v।"
             },
             {
               "id": "l3p1q2",
@@ -462,7 +462,7 @@
               "id": "l4p1q1",
               "type": "subject",
               "lang": "hi",
-              "text": "यदि द्रव्यमान 2 kg और त्वरण 3 m/s² हो, तो बल कितना होगा?",
+              "text": "यदि mass 2 kg और acceleration 3 m/s² हो, तो force कितना होगा?",
               "options": [
                 "5 N",
                 "6 N",
@@ -550,17 +550,17 @@
               "id": "l5p1q1",
               "type": "subject",
               "lang": "hi",
-              "text": "घर्षण किसका विरोध करता है?",
+              "text": "Friction किसका विरोध करता है?",
               "options": [
-                "सापेक्ष गति का",
-                "द्रव्यमान का",
-                "रंग का"
+                "Relative motion का",
+                "Mass का",
+                "Colour का"
               ],
               "answer_index": 0,
               "terms": [
                 "friction"
               ],
-              "explanation": "घर्षण संपर्क में रखी सतहों की सापेक्ष गति का विरोध करता है।"
+              "explanation": "Friction संपर्क में रखी surfaces की relative motion का विरोध करता है।"
             },
             {
               "id": "l5p1q2",

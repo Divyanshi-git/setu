@@ -31,21 +31,26 @@ export function isStrong(score: number, attempts: number): boolean {
   return attempts >= MIN_ATTEMPTS_STRONG && score > 0.6
 }
 
+/** english_score at or above this → L4; below it (down to 0.3) → L3, code-mixed.
+ *  0.52 sits between the reachable scores 0.50 and 0.55, so float rounding can't flip it. */
+export const L4_FROM = 0.52
+
 /**
  * Target level from an english_score.
- * Contract: <0.3 → L1–2, 0.3–0.6 → L3–4, >0.6 → L5, >0.85 with ≥3 attempts → L6.
- * Inside a band we pick the higher level (L2 / L4); a wrong answer then steps down.
+ * Contract: <0.3 → L2, 0.3–0.52 → L3 (code-mixed), 0.52–0.6 → L4, >0.6 → L5, >0.85 with ≥3 attempts → L6.
+ * A new student (0.3) starts in code-mixed text; two correct English answers on a term (0.6) move it to L4.
  */
 export function targetLevel(englishScore: number, attempts: number): Level {
   if (englishScore > 0.85 && attempts >= MIN_ATTEMPTS_STRONG) return 6
   if (englishScore > 0.6) return 5
-  if (englishScore >= 0.3) return 4
+  if (englishScore >= L4_FROM) return 4
+  if (englishScore >= 0.3) return 3
   return 2
 }
 
 /** Weakest term decides the sentence level. */
 export function sentenceTarget(sentence: Sentence, scores: Record<string, TermScore>): Level {
-  if (sentence.terms.length === 0) return 4
+  if (sentence.terms.length === 0) return 3
   let weakest: TermScore | null = null
   for (const id of sentence.terms) {
     const s = scores[id] ?? emptyScore()
